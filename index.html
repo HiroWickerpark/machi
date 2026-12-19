@@ -290,6 +290,15 @@ a.btn{text-decoration:none}
 .mstep{display:flex;align-items:center;gap:10px;margin:28px 0 4px;font-weight:700;font-size:18px;color:var(--ink)}
 .mstep span{background:var(--teal);color:light-dark(#fff,#0E1A1F);border-radius:8px;padding:2px 10px;font-size:14px;white-space:nowrap}
 .mnar{text-align:center;font-weight:700;margin:20px 6px;font-size:17px;color:var(--ink)}
+.msay{margin:-6px 0 18px;display:flex;flex-direction:column;gap:6px}
+.msl{display:flex;align-items:flex-start;gap:8px;margin:0;font-size:14px;line-height:1.55;color:#1F3550}
+.msl img{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none;background:#E2F2F1;margin-top:1px}
+.msl span{background:#fff;border:1.5px solid #1F3550;border-radius:4px 14px 14px 14px;padding:5px 10px;font-weight:700}
+.msl b{display:block;font-size:11px;color:#4A5568;font-weight:700;line-height:1.3}
+.msl span b:not(:first-child),.msl span br+b{display:inline;font-size:inherit;color:#B23A6B}
+.msn{margin:0;font-size:13px;line-height:1.55;color:#fff;background:#1F3550;border-radius:6px;padding:5px 10px}
+.msi{margin:0 auto;font-size:14px;line-height:1.9;font-weight:700;color:#1F3550;background:#FFFDF5;border-left:6px solid #1A7F7D;border-radius:6px;padding:6px 14px}
+.msb{margin:0;text-align:center;font-family:'Zen Maru Gothic',sans-serif;font-size:18px;font-weight:800;color:#1F3550;background:#FFFDF5;border:3px solid #F2B705;border-radius:10px;padding:6px 8px}
 .mb2{border:3px solid #1F3550;border-radius:6px;background:#FFFDF5;color:#1F3550;padding:12px 10px;margin:14px 0;display:grid;grid-template-columns:1fr 40px 1fr;gap:10px 4px;align-items:center}
 .mb2h{display:flex;align-items:center;gap:6px;font-size:15px}.mb2h.r{justify-content:flex-end}.mb2h small{font-size:12px;font-weight:700;color:#4A5568}
 .mb2c{position:relative;margin:0;background:#fff;border:2px solid #1F3550;border-radius:14px;padding:7px 8px;font-size:13px;line-height:1.45;font-weight:700;text-align:center;word-break:auto-phrase;text-wrap:balance}
@@ -794,39 +803,41 @@ const RS={haru:['水に足をつけたい','空の下で寝ころびたい','波
 const board=mark=>`<div class="mb2"><div class="mb2h"><img class="mface" src="${FACE_IMG.haru}" alt="" style="object-fit:cover"><b>ハル<small>（海）</small></b></div><span></span><div class="mb2h r"><b>ソラ<small>（山）</small></b><img class="mface" src="${FACE_IMG.sora}" alt="" style="object-fit:cover"></div>${RS.haru.map((t,k)=>{const cl=!mark?'':k===0?' diff':k===2?' near':' same';const lab=!mark?'':k===0?'ちがう':k===2?'にてる':'同じ';return `<p class="mb2c l${cl}">${t}</p><span class="mb2m${cl}">${lab}</span><p class="mb2c r${cl}">${RS.sora[k]}</p>`}).join('')}</div>`;
 const mstep=(n,t)=>`<div class="mstep"><span>STEP ${n}</span>${t}</div>`;
 const mnar=t=>`<p class="mnar">${t}</p>`;
-const ipnl=(n,over='')=>`<div class="mp"><img class="mimg" src="img/m${n}.webp" loading="lazy" alt="" width="720" height="480">${over}</div>`;
+const NM={haru:'ハル',sora:'ソラ',rin:'リン先輩'};
+const say=L=>L&&L.length?`<div class="msay">${L.map(([w,t])=>w==='nar'?`<p class="msn">${t}</p>`:w==='big'?`<p class="msb">${t}</p>`:w==='list'?`<p class="msi">${t}</p>`:`<p class="msl"><img src="${FACE_IMG[w]}" alt=""><span><b>${NM[w]}</b>${t}</span></p>`).join('')}</div>`:'';
+const ipnl=(n,over='',L)=>`<div class="mp"><img class="mimg" src="img/m${n}.webp" loading="lazy" alt="" width="720" height="480">${over}</div>${say(L)}`;
 const mangaPage=()=>`<div class="mtop"><div class="in"><b>おまけ漫画</b><button class="btn ghost" data-act="mback">アプリにもどる</button></div></div><main class="mg">
 ${ipnl('01',`<div class="mttl"><span>おまけ漫画</span><b>海か、山か？</b><small>〜 第3の答えの見つけかた 〜</small></div>`)}
-${ipnl('02',cap('夏休み。ハルとソラは、いっしょに出かける計画を立てていた。')+bb('出かけるなら、ぜったい海！',3,19.5,38,62)+bb('えー、山がいいよ！',60,17,34,45))}
+${ipnl('02','',[['nar','夏休み。ハルとソラは、いっしょに出かける計画を立てていた。'],['haru','出かけるなら、ぜったい海！'],['sora','えー、山がいいよ！']])}
 ${ipnl('03',bb('海！',8,7,22,'','sh')+bb('山！',70,7,22,'','sh'))}
-${ipnl('04',bb('じゃあ、じゃんけんで決めよう！',3,6,50,30)+bb('……ソラの勝ち。<br>山に決まった。',60,78,36,'','nt'))}
-${ipnl('05',bb('ソラはどうして<br>楽しくなさそうなの？<br>じゃぁ山に<br>来なければ良かった',1,3,49,52)+bb('海に行けば<br>良かったのかなぁ…',52,12,47,45))}
+${ipnl('04','',[['haru','じゃあ、じゃんけんで決めよう！'],['nar','……ソラの勝ち。山に決まった。']])}
+${ipnl('05','',[['haru','ソラはどうして楽しくなさそうなの？ じゃぁ山に来なければ良かった'],['sora','海に行けば良かったのかなぁ…']])}
 ${mnar('2つから選ぶだけだと、どちらに決まっても<br>モヤモヤが残りがち。')}
 ${mstep(1,'まず、理由を伝え合う')}
-${ipnl('06',bb('ちょっと待って！ 決める前に、まず<b>「なぜそっちがいいのか」</b>理由を教えて？',2,2,64,30)+bb('えっ？',76,22,20,50))}
+${ipnl('06',bb('えっ？',76,20,18,50),[['rin','ちょっと待って！ 決める前に、まず<b>「なぜそっちがいいのか」</b>理由を教えて？']])}
 ${board(false)}
 ${mstep(2,'同じところをさがす')}
 ${board(true)}
 ${ipnl('07',bb('あれ？',4,24,22,60)+bb('半分以上、同じだ！',56,22,40,45))}
 ${mstep(3,'歩みよれるところをさがす')}
-${ipnl('08',bb('ちがうのは<b>「水」</b>と<b>「高さ」</b>だけ。両方をかなえる方法はないかな？',38,5,59,18))}
+${ipnl('08','',[['rin','ちがうのは<b>「水」</b>と<b>「高さ」</b>だけ。両方をかなえる方法はないかな？']])}
 ${(()=>{const L=[['S','Substitute','置きかえる','#487B74',2,27,-5],['C','Combine','組み合わせる','#B45D09',26,30,4],['A','Adapt','応用する','#8567A7',51,26,-3],['M','Modify','変える','#3F7BA1',74,29,5],['P','Put to other uses','ほかに使う','#926F05',31,52,3],['E','Eliminate','へらす・なくす','#687C3D',53,55,-4],['R','Reverse','逆にする','#D63621',76,51,4]];
- return `<div class="mp mpt"><img class="mimg" src="img/m09.webp" loading="lazy" alt="" width="720" height="640">${L.map(([l,en,ja,c,x,y,r])=>`<div class="msc" style="left:${x}%;top:${y}%;--r:${r}deg;--c:${c}"><b>${l}</b><i>${en}</i><span>${ja}</span></div>`).join('')}${bb('考えるヒントの道具があるよ。<br><b>SCAMPER（スキャンパー）</b>！',3,3,76,'')}</div>`})()}
-${ipnl('10',bb('たとえば、ハルとソラの場合は……',2,4,62,20)+bb('<b>組み合わせる</b>：水＋高さ',44,38,54,'','nt')+bb('<b>置きかえる</b>：海 → 川や湖',44,56,54,'','nt')+bb('<b>変える</b>：1日で両方に行く',44,74,54,'','nt'))}
+ return `<div class="mp mpt"><img class="mimg" src="img/m09.webp" loading="lazy" alt="" width="720" height="640">${L.map(([l,en,ja,c,x,y,r])=>`<div class="msc" style="left:${x}%;top:${y}%;--r:${r}deg;--c:${c}"><b>${l}</b><i>${en}</i><span>${ja}</span></div>`).join('')}</div>${say([['rin','考えるヒントの道具があるよ。<b>SCAMPER（スキャンパー）</b>！']])}`})()}
+${ipnl('10','',[['rin','たとえば、ハルとソラの場合は……<br><b>組み合わせる</b>：水＋高さ<br><b>置きかえる</b>：海 → 川や湖<br><b>変える</b>：1日で両方に行く']])}
 <p class="msrc">出典：SCAMPERは、ボブ・エバール（Bob Eberle）『SCAMPER: Games for Imagination Development』（1971年）でまとめられた考え方です。もとになったのは、アレックス・F・オズボーン（Alex F. Osborn）『Applied Imagination』（1953年）の、アイデアを出すための質問リストです。※日本語の言い方は、このアプリ用にわかりやすく言いかえています。</p>
 ${mstep(4,'第3の答えを出す')}
-${ipnl('11',bb('丘の上までハイキング',27,5,46,'','nt')+bb('川辺でデイキャンプ',27,21,46,'','nt')+bb('湖を見ながら散歩',27,37,46,'','nt')+bb('ほかには？',27,53,46,'','nt'))}
+${ipnl('11','',[['list','丘の上までハイキング<br>川辺でデイキャンプ<br>湖を見ながら散歩<br>ほかには？']])}
 ${ipnl('12',bb('丘のそばの湖に決定！',14,4,72,'','sh')+bb('水もある！',2,27,28,70)+bb('高い所もある！',62,27,36,28))}
-<div class="mp mpt"><img class="mimg" src="img/m13.webp" loading="lazy" alt="" width="720" height="640"><p class="mbig2">押しすぎず、引きすぎず。<br>みんなが少しずつ<em>ハッピー</em>。</p><p class="bb tt" style="left:5%;top:81%;width:90%">これが<b>「第3の答え」</b>をさがすヒントだよ！</p></div>
+<div class="mp mpt"><img class="mimg" src="img/m13.webp" loading="lazy" alt="" width="720" height="640"><p class="mbig2">押しすぎず、引きすぎず。<br>みんなが少しずつ<em>ハッピー</em>。</p></div>${say([['rin','これが<b>「第3の答え」</b>をさがすヒントだよ！']])}
 <div class="mcol"><h3>「妥協」と「第3の答え」はちがう</h3><p><b>妥協</b>：おたがいに少しずつがまんして、半分ずつにすること。</p><p><b>第3の答え</b>：両方の「理由（願い）」を生かして、新しい案をつくること。</p></div>
 ${mnar('これって、町の予算を決めるときも同じかも？')}
-${ipnl('14',bb('そう！ <b>民主主義</b>は、選挙の日だけじゃなく、ふだんの話し合いからはじまっているんだ。',2,4,66,18)+`<p class="mfl" style="left:73%;top:4%;--r:-4deg">学校での<br>話し合いも？</p><p class="mfl" style="left:76%;top:25%;--r:5deg">町内会も<br>かな？</p>`)}
-${ipnl('15',`<p class="mbig" style="right:22%">みんなで話し合って、<br>みんなで決める</p>`+bb('これが<b>民主主義の基本</b>だよ。',4,32,60,92))}
-${ipnl('16',bb('でも、決めるのは<br>大人やえらい人でしょ？',2,5,52,30)+bb('だれかが<br>決めてくれるよね？',50,30,46,62))}
-${ipnl('14',bb('ううん、人任せにしちゃダメ。<br>みんなで決めるってことは、<br><b>自分もちゃんと考える責任がある</b><br>ってことなんだ。',2,3,68,16))}
-${ipnl('01',`<p class="mbig" style="right:3%;top:3%;padding:.2em .3em">みんな ＝ 全員</p>`+bb('誰か一人の声だけで決めない。<br>全員が対等。<br>全員の声が、同じ重さなんだ。',8,22,84,50))}
-${ipnl('07',bb('だから、<b>みんなのハッピー</b>が<br>少しでも大きくなる方法を<br>さがすんだね！',38,4,60,78)+bb('それが<br>第3の答えだ！',2,6,32,30))}
-${ipnl('20',bb('さあ、議員の皆さん。<br>今度はみんなの世界で<br>第3の答えを探してみよう！',10,4,80,'','sh sh2'))}
+${ipnl('14','',[['rin','そう！ <b>民主主義</b>は、選挙の日だけじゃなく、ふだんの話し合いからはじまっているんだ。'],['haru','学校での話し合いも？'],['sora','町内会もかな？']])}
+${ipnl('15','',[['big','みんなで話し合って、みんなで決める'],['rin','これが<b>民主主義の基本</b>だよ。']])}
+${ipnl('16','',[['haru','でも、決めるのは大人やえらい人でしょ？'],['sora','だれかが決めてくれるよね？']])}
+${ipnl('14','',[['rin','ううん、人任せにしちゃダメ。みんなで決めるってことは、<b>自分もちゃんと考える責任がある</b>ってことなんだ。']])}
+${ipnl('01','',[['big','みんな ＝ 全員'],['rin','誰か一人の声だけで決めない。全員が対等。全員の声が、同じ重さなんだ。']])}
+${ipnl('07','',[['sora','だから、<b>みんなのハッピー</b>が少しでも大きくなる方法をさがすんだね！'],['haru','それが第3の答えだ！']])}
+${ipnl('20','',[['rin','さあ、議員の皆さん。今度はみんなの世界で、<b>第3の答え</b>を探してみよう！']])}
 <div class="mend"><button class="btn" data-act="mstep6">STEP6（第三の答え）へ</button><button class="btn ghost" data-act="mback">アプリにもどる</button></div>
 </main>`;
 const renderManga=()=>{app.innerHTML=mangaPage()};
