@@ -180,6 +180,7 @@ body.oncover header{display:none}
 .bubble{position:absolute;top:6px;left:50%;transform:translateX(-50%);background:#fff;color:#14283D;font:900 clamp(15px,4.4vw,19px) "Zen Maru Gothic";padding:6px 14px;border-radius:999px;box-shadow:0 2px 0 #0002;white-space:nowrap}
 .cgo{width:100%;max-width:420px;min-height:58px;font-size:20px}
 .ctop{background:none;border:0;padding:0;color:inherit;text-align:start;font:inherit}
+.tc{display:inline-grid;place-items:center;vertical-align:middle;margin-left:10px;padding:4px 10px;border:1px solid rgba(251,245,230,.55);border-radius:999px;font-size:11px;font-weight:700;line-height:1;color:#FBF5E6;position:relative;top:-2px}.ctop:hover .tc{background:rgba(251,245,230,.12)}
 .tic{width:20px;height:20px;fill:var(--sub);align-self:center;margin:0 2px 0 6px;flex:none}
 .btn,.nav button,.seg button,.item .cat,.redo{white-space:nowrap}
 .btn,.seg button,.nav button{min-width:max-content}
@@ -241,7 +242,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 </head>
 <body>
 <header><div class="in">
- <h1><button class="ctop" id="toCover" aria-label="表紙にもどる"><small>カードをかけ合わせて頭の体操</small>SCAMPERひらめきゲーム</button></h1>
+ <h1><button class="ctop" id="toCover" aria-label="表紙にもどる"><small>カードをかけ合わせて頭の体操</small>SCAMPERひらめきゲーム<span class="tc">表紙へ</span></button></h1>
  <nav class="nav" aria-label="画面">
   <button id="nPlay" aria-pressed="true">あそぶ</button>
   <button id="nNote" aria-pressed="false">ノート</button>
