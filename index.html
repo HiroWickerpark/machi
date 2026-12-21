@@ -278,7 +278,8 @@ a.btn{text-decoration:none}
 .mp svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .bb,.cap,.mnar{word-break:auto-phrase;text-wrap:balance}.mbc{word-break:auto-phrase}
 .bb{position:absolute;margin:0;background:#fff;color:#1F3550;border:2px solid #1F3550;border-radius:1.5em;padding:.5em .95em;width:max-content;font-size:3.5cqw;line-height:1.45;word-break:auto-phrase;text-wrap:balance;font-weight:700;text-align:center}
-.bb.th{border:0;border-radius:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-6 -6 212 132' preserveAspectRatio='none'%3E%3Cpath d='M100.0 12.0 A28.6 28.6 0 0 1 148.7 19.6 A22.6 22.6 0 0 1 181.9 40.1 A16.1 16.1 0 0 1 189.1 66.8 A18.8 18.8 0 0 1 168.0 91.4 A26.2 26.2 0 0 1 125.4 106.1 A29.4 29.4 0 0 1 74.6 106.1 A26.2 26.2 0 0 1 32.0 91.4 A18.8 18.8 0 0 1 10.9 66.8 A16.1 16.1 0 0 1 18.1 40.1 A22.6 22.6 0 0 1 51.3 19.6 A28.6 28.6 0 0 1 100.0 12.0Z' fill='white' stroke='%231F3550' stroke-width='2.4' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center/100% 100% no-repeat;padding:1.4em 1.9em;font-weight:700}.bb.th::before,.bb.th::after{content:'';position:absolute;background:#fff;border:2px solid #1F3550;border-radius:50%;transform:none;clip-path:none}.bb.th::before{width:.8em;height:.65em;left:var(--tx);bottom:-.7em}.bb.th::after{width:.48em;height:.4em;left:calc(var(--tx) - .6em);bottom:-1.35em}
+.bb.th{border:0;border-radius:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-6 -6 212 132' preserveAspectRatio='none'%3E%3Cpath d='M100.0 12.0 A28.6 28.6 0 0 1 148.7 19.6 A22.6 22.6 0 0 1 181.9 40.1 A16.1 16.1 0 0 1 189.1 66.8 A18.8 18.8 0 0 1 168.0 91.4 A26.2 26.2 0 0 1 125.4 106.1 A29.4 29.4 0 0 1 74.6 106.1 A26.2 26.2 0 0 1 32.0 91.4 A18.8 18.8 0 0 1 10.9 66.8 A16.1 16.1 0 0 1 18.1 40.1 A22.6 22.6 0 0 1 51.3 19.6 A28.6 28.6 0 0 1 100.0 12.0Z' fill='white' stroke='%231F3550' stroke-width='2.4' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center/100% 100% no-repeat;padding:1.4em 1.9em;font-weight:700}.bb.th.nd::before,.bb.th.nd::after{display:none}.tdot{position:absolute;z-index:2;background:#fff;border:2px solid #1F3550;border-radius:50%;transform:translate(-50%,-50%)}
+.bb.th::before,.bb.th::after{content:'';position:absolute;background:#fff;border:2px solid #1F3550;border-radius:50%;transform:none;clip-path:none}.bb.th::before{width:.8em;height:.65em;left:var(--tx);bottom:-.7em}.bb.th::after{width:.48em;height:.4em;left:calc(var(--tx) - .6em);bottom:-1.35em}
 .bb b{color:#B23A6B}
 .bb.tb::before{content:'';position:absolute;left:var(--tx);bottom:-.78em;width:1em;height:.85em;background:#1F3550;clip-path:polygon(0 0,100% 0,30% 100%);transform:translateX(-50%)}.bb.tb::after{content:'';position:absolute;left:var(--tx);bottom:-.56em;width:.72em;height:.68em;background:#fff;clip-path:polygon(0 0,100% 0,32% 100%);transform:translateX(-45%)}
 .bb.sh{font-size:5.3cqw;border-width:3px;border-radius:.35em;background:#FFF4CF;padding:.2em .5em}
@@ -789,6 +790,7 @@ const BG={
  lake:`<rect width="360" height="240" fill="#D7EFEC"/><circle cx="40" cy="36" r="18" fill="#F2B705"/><path d="M0 150 Q50 118 110 138 Q160 120 200 140 V240 H0Z" fill="#A8D8A6"/><path d="M150 180 Q210 160 250 128 Q290 98 325 102 Q350 106 360 116 V240 H150Z" fill="#6DBA7E"/><rect x="344" y="96" width="5" height="18" fill="#8A6A48"/><circle cx="346.5" cy="93" r="10" fill="#3F9A57"/><path d="M0 172 Q120 150 230 168 Q300 176 360 168 V240 H0Z" fill="#5FAF72"/><ellipse cx="160" cy="194" rx="140" ry="22" fill="#6EC1E4"/><path d="M80 194 q12 -5 24 0 M190 200 q12 -5 24 0 M140 188 q10 -4 20 0" stroke="#fff" stroke-width="2.5" fill="none"/>`};
 const pnl=(bg,svg,over='')=>`<div class="mp"><svg viewBox="0 0 360 240" aria-hidden="true"><g filter="url(#mcut)">${bg}</g>${svg}<rect width="360" height="240" filter="url(#mgrain)"/></svg>${over}</div>`;
 // bubble: x,y,w in %, tail position in % of bubble width (or '' for none), kind: '' | sh | nt
+const tdots=a=>a.map(([x,y,d])=>`<i class="tdot" style="left:${x}%;top:${y}%;width:${d}cqw;height:${d*.82}cqw"></i>`).join('');
 const bb=(t,x,y,w,tx=50,k='')=>`<p class="bb${k?' '+k:''}${tx===''||/th/.test(k)?'':' tb'}" style="left:${x}%;top:${y}%;${/nt|sh/.test(k)?'width':'max-width'}:${w}%;--tx:${tx}%">${t}</p>`;
 const cap=t=>`<p class="cap">${t}</p>`;
 const face=(id,ex='n')=>`<svg viewBox="-40 -144 80 80" class="mface" aria-hidden="true">${chr(id,ex,0,0,1)}</svg>`;
@@ -802,7 +804,7 @@ ${ipnl('01',`<div class="mttl"><span>おまけ漫画</span><b>海か、山か？
 ${ipnl('02',cap('夏休み。ハルとソラは、<br>出かける計画を立てていた。')+bb('出かけるなら、<br>ぜったい海！',4,24,34,66)+bb('えー、<br>山がいいよ！',46,24,32,84))}
 ${ipnl('03',bb('海！',8,7,22,'','sh')+bb('山！',70,7,22,'','sh'))}
 ${ipnl('04',cap('そこでじゃんけんに。')+`<p class="bb nt" style="right:4%;top:9%;width:max-content">……山に決まった。</p>`)}
-${ipnl('05',bb('ソラ、楽しくなさそう。<br>山に来なきゃよかった。',2,3,52,40,'th')+bb('海の方が<br>良かったのかなぁ',52,10,44,10))}
+${ipnl('05',bb('ソラ、楽しくなさそう。<br>山に来なきゃよかった。',1,3,52,40,'th nd')+tdots([[37,45,1.5],[35,39.5,2.2],[33,33.5,3]])+bb('海の方が<br>良かったのかなぁ',54,4,44,40,'th nd')+tdots([[66,45,1.5],[64,39.5,2.2],[62,33.5,3]]))}
 ${mnar('2つから選ぶだけだと、どちらに決まっても<br>モヤモヤが残りがち。')}
 ${ipnl('21',`<div class="mttl mttl2"><b>第3の答えを<br>考えてみよう！</b></div>`)}
 ${mstep(1,'まず、理由を伝え合う')}
