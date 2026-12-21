@@ -281,7 +281,7 @@ a.btn{text-decoration:none}
 .bb.th{border:0;border-radius:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-6 -6 212 132' preserveAspectRatio='none'%3E%3Cpath d='M100.0 12.0 A28.6 28.6 0 0 1 148.7 19.6 A22.6 22.6 0 0 1 181.9 40.1 A16.1 16.1 0 0 1 189.1 66.8 A18.8 18.8 0 0 1 168.0 91.4 A26.2 26.2 0 0 1 125.4 106.1 A29.4 29.4 0 0 1 74.6 106.1 A26.2 26.2 0 0 1 32.0 91.4 A18.8 18.8 0 0 1 10.9 66.8 A16.1 16.1 0 0 1 18.1 40.1 A22.6 22.6 0 0 1 51.3 19.6 A28.6 28.6 0 0 1 100.0 12.0Z' fill='white' stroke='%231F3550' stroke-width='2.4' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center/100% 100% no-repeat;padding:1.4em 1.9em;font-weight:700}.bb.th.nd::before,.bb.th.nd::after{display:none}.tdot{position:absolute;z-index:2;background:#fff;border:2px solid #1F3550;border-radius:50%;transform:translate(-50%,-50%)}
 .bb.th::before,.bb.th::after{content:'';position:absolute;background:#fff;border:2px solid #1F3550;border-radius:50%;transform:none;clip-path:none}.bb.th::before{width:.8em;height:.65em;left:var(--tx);bottom:-.7em}.bb.th::after{width:.48em;height:.4em;left:calc(var(--tx) - .6em);bottom:-1.35em}
 .bb b{color:#B23A6B}
-.bb.tb::before{content:'';position:absolute;left:var(--tx);bottom:-.78em;width:1em;height:.85em;background:#1F3550;clip-path:polygon(0 0,100% 0,30% 100%);transform:translateX(-50%)}.bb.tb::after{content:'';position:absolute;left:var(--tx);bottom:-.56em;width:.72em;height:.68em;background:#fff;clip-path:polygon(0 0,100% 0,32% 100%);transform:translateX(-45%)}
+.bb.tb::before{content:'';position:absolute;left:var(--tx);bottom:-.78em;width:1em;height:.85em;background:#1F3550;clip-path:polygon(0 0,100% 0,30% 100%);transform:translateX(-50%) skewX(var(--sk,0deg));transform-origin:top}.bb.tb::after{content:'';position:absolute;left:var(--tx);bottom:-.56em;width:.72em;height:.68em;background:#fff;clip-path:polygon(0 0,100% 0,32% 100%);transform:translateX(-45%) skewX(var(--sk,0deg));transform-origin:top}
 .bb.sh{font-size:5.3cqw;border-width:3px;border-radius:.35em;background:#FFF4CF;padding:.2em .5em}
 .bb.sh2{font-size:4.5cqw}
 .bb.nt{border-radius:.4em;background:#FFFDF5;font-size:3.3cqw;text-align:left;border-left:6px solid #1A7F7D;padding:.35em .6em}
@@ -791,7 +791,7 @@ const BG={
 const pnl=(bg,svg,over='')=>`<div class="mp"><svg viewBox="0 0 360 240" aria-hidden="true"><g filter="url(#mcut)">${bg}</g>${svg}<rect width="360" height="240" filter="url(#mgrain)"/></svg>${over}</div>`;
 // bubble: x,y,w in %, tail position in % of bubble width (or '' for none), kind: '' | sh | nt
 const tdots=a=>a.map(([x,y,d])=>`<i class="tdot" style="left:${x}%;top:${y}%;width:${d}cqw;height:${d*.82}cqw"></i>`).join('');
-const bb=(t,x,y,w,tx=50,k='')=>`<p class="bb${k?' '+k:''}${tx===''||/th/.test(k)?'':' tb'}" style="left:${x}%;top:${y}%;${/nt|sh/.test(k)?'width':'max-width'}:${w}%;--tx:${tx}%">${t}</p>`;
+const bb=(t,x,y,w,tx=50,k='',sk=0)=>`<p class="bb${k?' '+k:''}${tx===''||/th/.test(k)?'':' tb'}" style="left:${x}%;top:${y}%;${/nt|sh/.test(k)?'width':'max-width'}:${w}%;--tx:${tx}%;--sk:${sk}deg">${t}</p>`;
 const cap=t=>`<p class="cap">${t}</p>`;
 const face=(id,ex='n')=>`<svg viewBox="-40 -144 80 80" class="mface" aria-hidden="true">${chr(id,ex,0,0,1)}</svg>`;
 const RS={haru:['水に足をつけたい','空の下で寝ころびたい','波の音でいやされたい','遠くへ行きたい'],sora:['高い所から景色を見たい','空の下で寝ころびたい','葉っぱの音でいやされたい','遠くへ行きたい']};
@@ -808,13 +808,13 @@ ${ipnl('05',bb('ソラ、楽しくなさそう。<br>山に来なきゃよかっ
 ${mnar('2つから選ぶだけだと、どちらに決まっても<br>モヤモヤが残りがち。')}
 ${ipnl('21',`<div class="mttl mttl2"><b>第3の答えを<br>考えてみよう！</b></div>`)}
 ${mstep(1,'まず、理由を伝え合う')}
-${ipnl('06',bb('ちょっと待って！ 決める前に、まず<b>「なぜそっちがいいのか」</b>理由を教えて？',2,2,64,30)+bb('えっ？',76,22,20,50))}
+${ipnl('06',bb('ちょっと待って！',2,4,36,50,'',-8)+bb('決める前に、まず<br><b>「なぜそっちがいいのか」</b><br>理由を教えて？',39,3,40,12,'',-40)+bb('えっ？',79,25,21,50))}
 ${board(false)}
 ${mstep(2,'同じところをさがす')}
 ${board(true)}
 ${ipnl('07',bb('あれ？',14,20,18,55)+bb('半分以上、同じだ！',55,22,38,40))}
 ${mstep(3,'歩みよれるところをさがす')}
-${ipnl('08',bb('ちがうのは<b>「水」</b>と<b>「高さ」</b>だけ。両方をかなえる方法はないかな？',38,5,59,18))}
+${ipnl('08',bb('ちがうのは<b>「水」</b>と<b>「高さ」</b>だけ。両方をかなえる方法はないかな？',38,5,59,10,'',-45))}
 ${(()=>{const L=[['S','Substitute','置きかえる','#487B74',2,27,-5],['C','Combine','組み合わせる','#B45D09',26,30,4],['A','Adapt','応用する','#8567A7',51,26,-3],['M','Modify','変える','#3F7BA1',74,29,5],['P','Put to other uses','ほかに使う','#926F05',31,52,3],['E','Eliminate','へらす・なくす','#687C3D',53,55,-4],['R','Reverse','逆にする','#D63621',76,51,4]];
  return `<div class="mp mpt"><img class="mimg" src="img/m09.webp" loading="lazy" alt="" width="720" height="640">${L.map(([l,en,ja,c,x,y,r])=>`<div class="msc" style="left:${x}%;top:${y}%;--r:${r}deg;--c:${c}"><b>${l}</b><i>${en}</i><span>${ja}</span></div>`).join('')}${bb('考えるヒントの道具があるよ。<br><b>SCAMPER（スキャンパー）</b>！',3,3,76,'')}</div>`})()}
 ${ipnl('10',bb('たとえば、ハルとソラの場合は……',2,4,62,20)+bb('<b>組み合わせる</b>：水＋高さ',44,38,54,'','nt')+bb('<b>置きかえる</b>：海 → 川や湖',44,56,54,'','nt')+bb('<b>変える</b>：1日で両方に行く',44,74,54,'','nt'))}
@@ -825,12 +825,12 @@ ${ipnl('12',bb('丘のそばの湖に決定！',14,4,72,'','sh')+bb('水もあ�
 <div class="mp mpt"><img class="mimg" src="img/m13.webp" loading="lazy" alt="" width="720" height="640"><p class="mbig2">押しすぎず、引きすぎず。<br>みんなが少しずつ<em>ハッピー</em>。</p><p class="bb tt" style="left:5%;top:81%;width:90%">これが<b>「第3の答え」</b>をさがすヒントだよ！</p></div>
 <div class="mcol"><h3>「妥協」と「第3の答え」はちがう</h3><p><b>妥協</b>：おたがいに少しずつがまんして、半分ずつにすること。</p><p><b>第3の答え</b>：両方の「理由（願い）」を生かして、新しい案をつくること。</p></div>
 ${mnar('これって、町の予算を決めるときも同じかも？')}
-${ipnl('14',bb('そう！ <b>民主主義</b>は、選挙の日だけじゃなく、ふだんの話し合いからはじまっているんだ。',2,4,66,18)+`<p class="mfl" style="left:73%;top:4%;--r:-4deg">学校での<br>話し合いも？</p><p class="mfl" style="left:76%;top:25%;--r:5deg">町内会も<br>かな？</p>`)}
-${ipnl('15',`<p class="mbig" style="right:22%">みんなで話し合って、<br>みんなで決める</p>`+bb('これが<b>民主主義の基本</b>だよ。',4,32,60,92))}
+${ipnl('14',bb('そう！ <b>民主主義</b>は、選挙の日だけじゃなく、ふだんの話し合いからはじまっているんだ。',2,4,50,30)+``+bb('学校での<br>話し合いも？',53,6,29,40,'',-6)+bb('町内会も<br>かな？',76,27,23,55,'',0))}
+${ipnl('15',`<p class="mbig" style="right:22%;top:3%;font-size:4.2cqw">みんなで話し合って、<br>みんなで決める</p>`+bb('これが<b>民主主義の基本</b>だよ。',44,28,54,72,'',6))}
 ${ipnl('16',bb('でも、決めるのは<br>大人やえらい人でしょ？',4,6,45,48)+bb('だれかが<br>決めてくれるよね？',53,6,43,40))}
-${ipnl('14',bb('ううん、人任せにしちゃダメ。<br>みんなで決めるってことは、<br><b>自分もちゃんと考える責任がある</b><br>ってことなんだ。',2,3,68,16))}
-${ipnl('01',`<p class="mbig" style="right:3%;top:3%;padding:.2em .3em">みんな ＝ 全員</p>`+bb('誰か一人の声だけで決めない。<br>全員が対等。<br>全員の声が、同じ重さなんだ。',8,22,84,50))}
-${ipnl('07',bb('だから、<b>みんなのハッピー</b>が<br>少しでも大きくなる方法を<br>さがすんだね！',42,4,55,55)+bb('それが<br>第3の答えだ！',4,7,33,60))}
+${ipnl('14',bb('ううん、<br>人任せにしちゃダメ。',2,4,32,55,'',0)+bb('みんなで決めるってことは、<br><b>自分もちゃんと考える責任がある</b><br>ってことなんだ。',34,4,60,8,'',-45))}
+${ipnl('01',`<p class="mbig" style="right:3%;top:3%;padding:.2em .3em">みんな ＝ 全員</p>`+bb('誰か一人の声だけで決めない。<br>全員が対等。<br>全員の声が、同じ重さなんだ。',8,22,84,62,'',8))}
+${ipnl('07',bb('だから、<b>みんなのハッピー</b>が<br>少しでも大きくなる方法を<br>さがすんだね！',42,4,55,62)+bb('それが<br>第3の答えだ！',4,24,33,60))}
 ${ipnl('20',bb('さあ、議員の皆さん。<br>今度はみんなの世界で<br>第3の答えを探してみよう！',10,4,80,'','sh sh2'))}
 <div class="mend"><button class="btn" data-act="mstep6">STEP6（第三の答え）へ</button><button class="btn ghost" data-act="mback">アプリにもどる</button></div>
 </main>`;
